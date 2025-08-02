@@ -17,6 +17,9 @@
             --gold: #ffd700;
             --silver: #c0c0c0;
             --bronze: #cd7f32;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f1c40f;
         }
         
         * {
@@ -32,6 +35,7 @@
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
+            perspective: 1000px;
         }
         
         body::before {
@@ -41,9 +45,10 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center;
-            background-size: cover;
-            opacity: 0.15;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(44, 90, 160, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(26, 58, 108, 0.2) 0%, transparent 30%);
             z-index: -1;
         }
         
@@ -101,6 +106,7 @@
             margin-bottom: 60px;
             position: relative;
             overflow: hidden;
+            transform-style: preserve-3d;
         }
         
         .hero::before {
@@ -222,6 +228,7 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             position: relative;
             overflow: hidden;
+            transform-style: preserve-3d;
         }
         
         .simulation-container::before {
@@ -235,6 +242,40 @@
             animation: borderGlow 3s infinite alternate;
         }
         
+        /* مكتب ثلاثي الأبعاد */
+        .office-3d {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .desk {
+            position: absolute;
+            bottom: 20%;
+            left: 10%;
+            width: 80%;
+            height: 20px;
+            background: #8B4513;
+            border-radius: 5px;
+            transform: rotateX(60deg) rotateZ(-45deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .chair {
+            position: absolute;
+            bottom: 15%;
+            left: 45%;
+            width: 50px;
+            height: 70px;
+            background: #654321;
+            border-radius: 10px;
+            transform: rotateX(60deg) rotateZ(-45deg);
+        }
+        
         /* مربع الأسئلة */
         .question-box {
             background: rgba(26, 58, 108, 0.3);
@@ -246,10 +287,11 @@
             position: relative;
             overflow: hidden;
             transition: all 0.5s ease;
+            transform: translateZ(20px);
         }
         
         .question-box:hover {
-            transform: translateY(-5px);
+            transform: translateY(-5px) translateZ(30px);
             box-shadow: 0 12px 25px rgba(243, 156, 18, 0.3);
         }
         
@@ -280,6 +322,7 @@
             position: relative;
             overflow: hidden;
             z-index: 1;
+            transform: translateZ(10px);
         }
         
         .option-btn::before {
@@ -297,7 +340,7 @@
         .option-btn:hover {
             background: rgba(255, 255, 255, 0.1);
             border-color: var(--accent);
-            transform: translateX(-10px);
+            transform: translateX(-10px) translateZ(20px);
             box-shadow: 0 0 15px rgba(243, 156, 18, 0.3);
         }
         
@@ -322,6 +365,7 @@
             position: relative;
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
         }
         
         .result-box::before {
@@ -341,15 +385,16 @@
             color: var(--gold);
             text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
             animation: pulse 2s infinite alternate;
+            transform: translateZ(30px);
         }
         
         @keyframes pulse {
             0% {
-                transform: scale(1);
+                transform: scale(1) translateZ(30px);
                 text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
             }
             100% {
-                transform: scale(1.1);
+                transform: scale(1.1) translateZ(40px);
                 text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
             }
         }
@@ -391,11 +436,12 @@
             box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
             opacity: 0.3;
             transition: all 0.5s ease;
+            transform: translateZ(20px);
         }
         
         .badge.active {
             opacity: 1;
-            transform: scale(1.2);
+            transform: scale(1.2) translateZ(30px);
             box-shadow: 0 0 30px currentColor;
         }
         
@@ -500,6 +546,7 @@
             transition: all 0.4s;
             box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
             margin: 20px 0;
+            transform: translateZ(20px);
         }
         
         .special-btn::before {
@@ -519,7 +566,7 @@
         }
         
         .special-btn:hover {
-            transform: translateY(-5px);
+            transform: translateY(-5px) translateZ(30px);
             box-shadow: 0 10px 25px rgba(243, 156, 18, 0.6);
         }
         
@@ -550,6 +597,48 @@
             transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(20px);
         }
         
+        /* شخصيات افتراضية */
+        .character {
+            position: absolute;
+            bottom: 10%;
+            right: 10%;
+            width: 150px;
+            height: 200px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: bottom;
+            z-index: 10;
+            transform: translateZ(20px);
+        }
+        
+        .minister-character {
+            background-image: url('https://i.ibb.co/7Vk1Z8q/minister.png');
+        }
+        
+        .mayor-character {
+            background-image: url('https://i.ibb.co/4P6XqjZ/mayor.png');
+        }
+        
+        .parliament-character {
+            background-image: url('https://i.ibb.co/YQJ0Qp2/parliament.png');
+        }
+        
+        /* تأثيرات صوتية */
+        .sound-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
         /* التأثيرات على الشاشات الصغيرة */
         @media (max-width: 768px) {
             .hero {
@@ -569,12 +658,48 @@
                 padding: 15px 20px;
                 font-size: 1rem;
             }
+            
+            .character {
+                display: none;
+            }
+        }
+        
+        /* تأثيرات دخول وخروج */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        /* تأثيرات خاصة بالقرارات */
+        .decision-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            opacity: 0;
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        /* تأثيرات الظل */
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
     </style>
 </head>
 <body class="rtl">
     <!-- تأثير الجسيمات المتحركة -->
     <div class="particles" id="particles"></div>
+    
+    <!-- عنصر التحكم بالصوت -->
+    <div class="sound-control" id="soundControl">
+        <i class="fas fa-volume-up text-warning" id="soundIcon"></i>
+    </div>
     
     <!-- الهيدر -->
     <header class="hero">
@@ -653,6 +778,15 @@
     <section id="simulation" class="py-5" style="display: none;">
         <div class="container">
             <div class="simulation-container">
+                <!-- مكتب ثلاثي الأبعاد -->
+                <div class="office-3d">
+                    <div class="desk"></div>
+                    <div class="chair"></div>
+                </div>
+                
+                <!-- شخصية افتراضية -->
+                <div class="character" id="character"></div>
+                
                 <div class="simulation-header">
                     <h3 id="simulation-role-title" class="mb-0"></h3>
                 </div>
@@ -732,7 +866,7 @@
                 </div>
             </div>
             <hr class="my-4 bg-light">
-            <p class="text-center mb-0">© 2023 أنا السلطة - جميع الحقوق محفوظة</p>
+            <p class="text-center mb-0">©  أنا السلطة صنع القرار</p>
         </div>
     </footer>
 
@@ -767,6 +901,7 @@
             minister: {
                 title: "محاكاة دور الوزير",
                 description: "أنت وزير التربية والتعليم في الحكومة. أمامك تحديات كبيرة وصعوبات متعددة. اتخذ القرارات المناسبة لتحسين جودة التعليم.",
+                character: "minister-character",
                 questions: [
                     {
                         text: "واجهت نقصًا في عدد المعلمين في المدارس الحكومية، ما الحل؟",
@@ -805,6 +940,7 @@
             mayor: {
                 title: "محاكاة دور رئيس البلدية",
                 description: "أنت رئيس مجلس بلدية المدينة. مهمتك تحسين الخدمات وتطوير البنية التحتية مع مراعاة الميزانية المحدودة.",
+                character: "mayor-character",
                 questions: [
                     {
                         text: "كيف تتعامل مع شكوى المواطنين من ازدحام النفايات في حي معين؟",
@@ -843,6 +979,7 @@
             parliament: {
                 title: "محاكاة دور البرلماني",
                 description: "أنت عضو في البرلمان. مهمتك تشريع القوانين ومراقبة أداء الحكومة وتمثيل مصالح ناخبيك.",
+                character: "parliament-character",
                 questions: [
                     {
                         text: "تم تقديم مشروع قانون لزيادة الضرائب على الوقود، ما موقفك؟",
@@ -885,6 +1022,7 @@
         let currentQuestion = 0;
         let totalScore = 0;
         let userChoices = [];
+        let soundEnabled = true;
 
         // بدء المحاكاة
         function startSimulation(role) {
@@ -900,6 +1038,9 @@
             
             // تحديث عنوان المحاكاة
             document.getElementById('simulation-role-title').textContent = simulations[role].title;
+            
+            // عرض الشخصية الافتراضية
+            document.getElementById('character').className = `character ${simulations[role].character}`;
             
             // عرض المحتوى الأولي
             showQuestion();
@@ -952,6 +1093,9 @@
             // تأثير صوتي
             playSound('select');
             
+            // تأثير مرئي
+            showDecisionEffect();
+            
             // تحديث النقاط
             totalScore += selectedOption.points;
             userChoices.push({
@@ -993,21 +1137,25 @@
                 description = "أظهرت قدرة استثنائية على صنع القرار وتوازن رائع بين المصالح المختلفة. قراراتك تعكس رؤية استراتيجية وفهم عميق للاحتياجات المجتمعية. أنت مؤهل لقيادة التغيير!";
                 icon = "fas fa-crown";
                 badgeIndex = 0;
+                playSound('success');
             } else if (percentage >= 60) {
                 title = "أداء جيد";
                 description = "لديك مهارات جيدة في صنع القرار، لكن يمكنك تطوير فهم أعمق للتبعات طويلة المدى لقراراتك. بعض خياراتك كانت ممتازة والبعض الآخر يحتاج لتفكير أكثر. استمر في التعلم!";
                 icon = "fas fa-star";
                 badgeIndex = 1;
+                playSound('success');
             } else if (percentage >= 40) {
                 title = "أداء مقبول";
                 description = "صنع القرار يحتاج إلى مزيد من التفكير والتخطيط. حاول التركيز أكثر على العواقب بعيدة المدى لقراراتك والاستفادة من آراء الخبراء والمستشارين. كل خطوة تقدم هي فرصة للتعلم!";
                 icon = "fas fa-check-circle";
                 badgeIndex = 2;
+                playSound('warning');
             } else {
                 title = "يحتاج للتحسين";
                 description = "صنع القرار السياسي يحتاج إلى دراسة معمقة وفهم أوسع للسياقات الاجتماعية والاقتصادية. ننصحك بالاطلاع أكثر على التجارب الناجحة واستشارة المختصين. لا تيأس، القادة يتعلمون من التجارب!";
                 icon = "fas fa-lightbulb";
                 badgeIndex = 2;
+                playSound('warning');
             }
             
             // تحديث عناصر النتيجة
@@ -1020,9 +1168,6 @@
             const badges = document.querySelectorAll('.badge');
             badges.forEach(badge => badge.classList.remove('active'));
             badges[badgeIndex].classList.add('active');
-            
-            // تأثير صوتي
-            playSound('result');
             
             // تحديث شريط التقدم مع رسوم متحركة
             const progressBar = document.getElementById('result-progress');
@@ -1039,28 +1184,79 @@
         
         // تأثيرات صوتية
         function playSound(type) {
-            // هذا مثال بسيط، يمكن استبداله بملفات صوتية حقيقية
-            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            const oscillator = audioContext.createOscillator();
-            const gainNode = audioContext.createGain();
+            if (!soundEnabled) return;
             
-            oscillator.connect(gainNode);
-            gainNode.connect(audioContext.destination);
-            
-            if (type === 'select') {
-                oscillator.type = 'sine';
-                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
-            } else if (type === 'result') {
-                oscillator.type = 'sine';
-                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime); // E5
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                if (type === 'select') {
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                } else if (type === 'success') {
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime); // E5
+                    oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+                    gainNode.gain.setValueAtTime(0.5, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.8);
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.8);
+                } else if (type === 'warning') {
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(392, audioContext.currentTime); // G4
+                    oscillator.frequency.setValueAtTime(349.23, audioContext.currentTime + 0.3); // F4
+                    gainNode.gain.setValueAtTime(0.4, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.6);
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.6);
+                }
+            } catch (e) {
+                console.log("Audio not supported in this environment");
             }
-            
-            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-            
-            oscillator.start();
-            oscillator.stop(audioContext.currentTime + 0.5);
         }
+        
+        // تأثير القرار
+        function showDecisionEffect() {
+            const effect = document.createElement('div');
+            effect.className = 'decision-effect';
+            effect.innerHTML = '<i class="fas fa-vote-yea"></i>';
+            effect.style.opacity = '1';
+            effect.style.color = '#27ae60';
+            effect.style.fontSize = '8rem';
+            effect.style.zIndex = '100';
+            
+            document.body.appendChild(effect);
+            
+            // حركة وتلاشي التأثير
+            let opacity = 1;
+            let size = 8;
+            const animation = setInterval(() => {
+                opacity -= 0.05;
+                size += 0.5;
+                effect.style.opacity = opacity;
+                effect.style.fontSize = `${size}rem`;
+                
+                if (opacity <= 0) {
+                    clearInterval(animation);
+                    document.body.removeChild(effect);
+                }
+            }, 50);
+        }
+        
+        // التحكم بالصوت
+        document.getElementById('soundControl').addEventListener('click', function() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            icon.className = soundEnabled ? 'fas fa-volume-up text-warning' : 'fas fa-volume-mute text-secondary';
+        });
         
         // تهيئة الجسيمات عند تحميل الصفحة
         window.onload = function() {
@@ -1072,7 +1268,33 @@
                 card.style.animationDelay = `${index * 0.2}s`;
                 card.classList.add('animate__animated', 'animate__fadeInUp');
             });
+            
+            // تشغيل موسيقى خلفية
+            if (soundEnabled) {
+                playBackgroundMusic();
+            }
         };
+        
+        // موسيقى خلفية
+        function playBackgroundMusic() {
+            // في بيئة حقيقية، يمكن استبدال هذا بملف صوتي
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(261.63, audioContext.currentTime); // C4
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                
+                oscillator.start();
+            } catch (e) {
+                console.log("Background music not supported");
+            }
+        }
     </script>
 </body>
 </html>
